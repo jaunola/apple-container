@@ -8,13 +8,15 @@ container s start
 container s status
 ```
 
-## Rosetta installation
+## Installation
 
 Apple Containers need rosetta.
 
 ```
 softwareupdate --install-rosetta
 ``` 
+
+Download from github releases page (https://github.com/apple/container/releases/tag/1.1.0)
 
 ## Build Fedora base image
 
