@@ -1,13 +1,5 @@
 # How to use MacOS container 
 
-## System start stop
-
-```
-container s stop
-container s start
-container s status
-```
-
 ## Installation
 
 Apple Containers need rosetta.
@@ -17,6 +9,14 @@ softwareupdate --install-rosetta
 ``` 
 
 Download from github releases page (https://github.com/apple/container/releases/tag/1.1.0)
+
+## System start stop
+
+```
+container s stop
+container s start
+container s status
+```
 
 ## Build Fedora base image
 
@@ -44,15 +44,17 @@ Create TLD "machine" as root user:
 sudo container s dns create machine
 ```
 
-To make DNS work on containers it's needed to edit config:
+To make DNS work for containers too (otherwise it only works for machines), edit the config:
 
 ```
-$ cat ~/.config/container/config.toml
+mkdir -p ~/.config/container
+cat <<EOF >~/.config/container/config.toml
 [dns]
 domain = "machine"
+EOF
 ```
 
-Hosts and machines are now going to have hostnames `<hostname>.machine.`.
+Containers and machines are now going to have hostnames `<hostname>.machine.`.
 
 ## Postgres and valkey containers
 
@@ -70,16 +72,25 @@ container run -d --rm --name valkey valkey/valkey:8
 
 ## Localstack container
 
-Localstack container for s3 emulation. The `-p` causes container port to be opened in localhost.
+Localstack container for s3 emulation. The `-p` causes container port to be opened on localhost.
 
 ```
 container run -d --rm --name localstack -p 4566:4566 -e services=s3 gresau/localstack-persist:4
 ```
 
-## List containers and machines
+## Misc
+
+List containers and machines
 
 ```
 container ls
 container m ls
+```
+
+Remove them
+
+```
+container rm foo
+container m rm foo
 ```
 
